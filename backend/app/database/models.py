@@ -51,7 +51,7 @@ class Task(Base):
     __tablename__ = "tasks"
     id= Column(String, primary_key=True, index=True)
     user_id = Column(String, ForeignKey("users.id"),nullable = True)
-    title = Column(string, nullable=False)
-    description = Column(text, nullable=False)
+    title = Column(String, nullable=False)
+    description = Column(Text, nullable=False)
     status = Column(String, default="pending")
     created_at = Column(DateTime(timezone=True),server_default=func.now())

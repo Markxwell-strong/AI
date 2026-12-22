@@ -1,0 +1,101 @@
+.customizer {
+    width: 100%;
+    padding: 24px;
+    border-radius: 20px;
+    color: white;
+}
+
+.customizer-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.customizer-heading > svg{
+    color: var(--accent);
+}
+
+.customizer-heading h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.customizer-heading p {
+    color: #a1a1aa;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.customizer section{
+    margin-bottom: 26px;
+}
+
+.customizer section h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    color: #e4e4e7;
+}
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.preset {
+    height: 75px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25;
+}
+
+.reset:hover{
+    border-color: var(--accent);
+    transform: scale(1.03);
+}
+
+.upload-button {
+    width: 100%;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.upload-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--accent);
+}
+
+.customizer input[type="color"]{
+    width: 55px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.customizer input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .customizer {
+        padding: 18px;
+    }
+}

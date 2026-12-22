@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useApp } from "../context/AppContext";
 import { Image, Palette, Upload, Sparkles } from "lucide-react";
+import "./BackgroundCustomizer.css";
 
 const presets = [
   {

@@ -1,59 +1,98 @@
 import { useState } from "react";
 import { useApp } from "./context/AppContext";
+import Sidebar from "./components/Sidebar";
+import Dashboard from "./pages/Dashboard";
 import BackgroundCustomizer from "./components/BackgroundCustomizer";
-import { Settings, X, Sparkles } from "lucide-react";
+import { Settings, Bell, Search, Menu, X } from "lucide-react";
 import "./App.css";
 
 function App() {
   const { appearance } = useApp();
+  const [activePage, setActivePage] = useState("Overview");
   const [showCustomizer, setShowCustomizer] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(false);
 
-  const backgroundStyle = appearance.backgroundType === "image"
-    ? {
-        backgroundImage: `url("${appearance.backgroundValue}")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat"
-      }
-    : appearance.backgroundType === "solid"
-      ? { background: appearance.backgroundValue }
-      : { background: appearance.backgroundValue };
+  const backgroundStyle =
+    appearance.backgroundType === "image"
+      ? {
+          backgroundImage: `url("${appearance.backgroundValue}")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }
+      : {
+          background: appearance.backgroundValue,
+        };
 
   return (
     <main className="app-background" style={backgroundStyle}>
-      <div className="app-overlay">
-        <header className="topbar glass">
-          <div className="brand">
-            <Sparkles size={23} />
-            <span>AI</span>
-          </div>
-
+      <div className="app-overlay workspace-layout">
+        {showSidebar && (
           <button
-            className="settings-button"
-            onClick={() => setShowCustomizer(!showCustomizer)}
-          >
-            {showCustomizer ? <X size={20} /> : <Settings size={20} />}
-            Appearance
-          </button>
-        </header>
+            className="sidebar-backdrop"
+            onClick={() => setShowSidebar(false)}
+            aria-label="Close navigation"
+          />
+        )}
 
-        <section className="welcome-section">
-          <span className="welcome-tag">INTELLIGENT COLLABORATION</span>
-          <h1>Welcome to AI.</h1>
-          <p>
-            One workspace. Multiple intelligent agents.
-            Endless possibilities.
-          </p>
+        <div
+          className={`sidebar-container ${showSidebar ? "sidebar-open" : ""}`}
+        >
+          <Sidebar
+            activePage={activePage}
+            setActivePage={(page) => {
+              setActivePage(page);
+              setShowSidebar(false);
+            }}
+          />
+        </div>
 
-          <div className="welcome-card glass">
-            <Sparkles size={32} />
-            <h2>Your AI workspace is taking shape.</h2>
-            <p>
-              Your agents, conversations and collaborative
-              intelligence will live here.
-            </p>
+        <div className="workspace-main">
+          <header className="workspace-topbar glass">
+            <div className="topbar-left">
+              <button
+                className="icon-button mobile-menu"
+                onClick={() => setShowSidebar(!showSidebar)}
+              >
+                {showSidebar ? <X size={20} /> : <Menu size={20} />}
+              </button>
+
+              <div className="breadcrumb">
+                <span>AI Workspace</span>
+                <span>/</span>
+                <strong>{activePage}</strong>
+              </div>
+            </div>
+
+            <div className="topbar-actions">
+              <button className="icon-button" aria-label="Search">
+                <Search size={18} />
+              </button>
+
+              <button className="icon-button" aria-label="Notifications">
+                <Bell size={18} />
+              </button>
+
+              <button
+                className="icon-button"
+                onClick={() => setShowCustomizer(!showCustomizer)}
+                aria-label="Appearance settings"
+              >
+                <Settings size={19} />
+              </button>
+            </div>
+          </header>
+
+          <div className="page-content">
+            {activePage === "Overview" ? (
+              <Dashboard setActivePage={setActivePage} />
+            ) : (
+              <section className="placeholder-page glass">
+                <h1>{activePage}</h1>
+                <p>This workspace section is coming next.</p>
+              </section>
+            )}
           </div>
-        </section>
+        </div>
 
         {showCustomizer && (
           <div className="customizer-panel">

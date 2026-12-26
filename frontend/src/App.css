@@ -113,7 +113,7 @@
   border-radius: 20px;
 }
 
-@media (max-width: 600px){
+@media (max-width: 600px) {
   .app-overlay {
     padding: 16px;
   }
@@ -121,14 +121,101 @@
   .welcome-section {
     margin-top: 90px;
   }
-  .welcome-section h1{
+  .welcome-section h1 {
     letter-spacing: -2px;
   }
   .welcome-card {
     padding: 30px 20px;
   }
-  .customizer-panel{
+  .customizer-panel {
     top: 95px;
     right: 16px;
+  }
+}
+
+.workspace-layout {
+  display: flex;
+  grid-area: 18px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.workspace-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-topbar {
+  height: 68px;
+  padding: 0 22px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.workspace-topbar > div:first-child {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.workspace-topbar strong {
+  color: white;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.topbar-actions button {
+  width: 16px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #c4c4d0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-bprder);
+  border-radius: 11px;
+}
+
+.topbar-actions button:hover {
+  color: var(--accent);
+}
+.page-content {
+  width: 100%;
+}
+
+.placeholder-page {
+  padding: 35px;
+  border-radius: 18px;
+}
+.placeholder-page p {
+  color: #a1a1aa;
+  margin-top: 10px;
+}
+
+@media (max-width: 850px) {
+  .workspace-layout {
+    padding: 10px;
+    gap: 10px;
+  }
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 650px) {
+  .workspace-layout {
+    display: block;
+  }
+  .sidebar {
+    display: none;
+  }
+
+  .workspace-topbar {
+    padding: 0 14px;
   }
 }

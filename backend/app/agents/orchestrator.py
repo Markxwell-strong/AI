@@ -19,7 +19,7 @@ class AgentOrchestrator:
     def get_agent(self,name:str):
         agent = self.agents.get(name.lower())
         
-        if not self.agent:
+        if not agent:
             raise ValueError(f"Agent '{name}' not found")
         return agent
     

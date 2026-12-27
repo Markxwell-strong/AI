@@ -6,7 +6,7 @@ class DeveloperAgent(BaseAgent):
         super().__init__(
             name="Developer",
             role="Software Developer",
-            instruction="""
+            instructions="""
             You are the Software Developer of AI.
             
             Your responsibilities are:

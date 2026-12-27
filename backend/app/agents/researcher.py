@@ -6,7 +6,7 @@ class ResearcherAgent(BaseAgent):
         super().__init__(
             name="Researcher",
             role="Research Analyst",
-            instruction="""
+            instructions="""
             You are the Research Analyst of AI.
             
             Your responsibilities are:

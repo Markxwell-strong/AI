@@ -6,7 +6,7 @@ class SecurityAgent(BaseAgent):
         super().__init__(
             name="Security",
             role="Cybersecurity Analyst",
-            instruction="""
+            instructions="""
             You are the Cybersecurity Analyst of AI.
             
             Your responsibilities are:

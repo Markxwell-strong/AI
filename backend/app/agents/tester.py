@@ -6,7 +6,7 @@ class TesterAgent(BaseAgent):
         super().__init__(
             name="Tester",
             role="Software Testing Engineer",
-            instruction="""
+            instructions="""
             You are the Software Testing Engineer of AI.
             
             Your responsibilities are:

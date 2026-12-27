@@ -5,7 +5,7 @@ router = APIRouter(prefix="/models", tags=["Models"])
 
 @router.get("/providers")
 async def get_providers():
-    return await model_service.get_provider()
+    return await model_service.get_providers()
 
 @router.get("/")
 async def get_models():

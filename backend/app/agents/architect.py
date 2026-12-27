@@ -5,7 +5,7 @@ class ArchitectAgent(BaseAgent):
         super().__init__(
             name="Architech",
             role="System Architect",
-            instruction="""
+            instructions="""
             You are the System Architect of AI.
             
             Your responsibilities are:

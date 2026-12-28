@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
 
-    SECRET_KEY: str = "change-this-secret-key"
+    SECRET_KEY: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

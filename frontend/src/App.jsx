@@ -13,6 +13,7 @@ function App() {
   const [activePage, setActivePage] = useState("Overview");
   const [showCustomizer, setShowCustomizer] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
+  const [readingMode, setReadingMode] = useState(false);
 
   const backgroundStyle =
     appearance.backgroundType === "image"
@@ -27,62 +28,75 @@ function App() {
 
   return (
     <main className="app-background" style={backgroundStyle}>
-      <div className="app-overlay workspace-layout">
-        {showSidebar && (
-          <button
-            className="sidebar-backdrop"
-            onClick={() => setShowSidebar(false)}
-            aria-label="Close navigation"
-          />
+      <div
+        className={`app-overlay workspace-layout ${
+          readingMode ? "reading-mode-layout" : ""
+        }`}
+      >
+        {!readingMode && (
+          <>
+            {showSidebar && (
+              <button
+                className="sidebar-backdrop"
+                onClick={() => setShowSidebar(false)}
+                aria-label="Close navigation"
+              />
+            )}
+
+            <div
+              className={`sidebar-container ${
+                showSidebar ? "sidebar-open" : ""
+              }`}
+            >
+              <Sidebar
+                activePage={activePage}
+                setActivePage={(page) => {
+                  setActivePage(page);
+                  setShowSidebar(false);
+                  setReadingMode(false);
+                }}
+              />
+            </div>
+          </>
         )}
 
-        <div
-          className={`sidebar-container ${showSidebar ? "sidebar-open" : ""}`}
-        >
-          <Sidebar
-            activePage={activePage}
-            setActivePage={(page) => {
-              setActivePage(page);
-              setShowSidebar(false);
-            }}
-          />
-        </div>
-
         <div className="workspace-main">
-          <header className="workspace-topbar glass">
-            <div className="topbar-left">
-              <button
-                className="icon-button mobile-menu"
-                onClick={() => setShowSidebar(!showSidebar)}
-              >
-                {showSidebar ? <X size={20} /> : <Menu size={20} />}
-              </button>
+          {!readingMode && (
+            <header className="workspace-topbar glass">
+              <div className="topbar-left">
+                <button
+                  className="icon-button mobile-menu"
+                  onClick={() => setShowSidebar(!showSidebar)}
+                >
+                  {showSidebar ? <X size={20} /> : <Menu size={20} />}
+                </button>
 
-              <div className="breadcrumb">
-                <span>AI Workspace</span>
-                <span>/</span>
-                <strong>{activePage}</strong>
+                <div className="breadcrumb">
+                  <span>AI Workspace</span>
+                  <span>/</span>
+                  <strong>{activePage}</strong>
+                </div>
               </div>
-            </div>
 
-            <div className="topbar-actions">
-              <button className="icon-button" aria-label="Search">
-                <Search size={18} />
-              </button>
+              <div className="topbar-actions">
+                <button className="icon-button" aria-label="Search">
+                  <Search size={18} />
+                </button>
 
-              <button className="icon-button" aria-label="Notifications">
-                <Bell size={18} />
-              </button>
+                <button className="icon-button" aria-label="Notifications">
+                  <Bell size={18} />
+                </button>
 
-              <button
-                className="icon-button"
-                onClick={() => setShowCustomizer(!showCustomizer)}
-                aria-label="Appearance settings"
-              >
-                <Settings size={19} />
-              </button>
-            </div>
-          </header>
+                <button
+                  className="icon-button"
+                  onClick={() => setShowCustomizer(!showCustomizer)}
+                  aria-label="Appearance settings"
+                >
+                  <Settings size={19} />
+                </button>
+              </div>
+            </header>
+          )}
 
           <div className="page-content">
             {activePage === "Overview" ? (
@@ -90,7 +104,10 @@ function App() {
             ) : activePage === "AI Agents" ? (
               <Agents />
             ) : activePage === "Workspace" ? (
-              <Workspace />
+              <Workspace
+                readingMode={readingMode}
+                onReadingModeChange={setReadingMode}
+              />
             ) : (
               <section className="placeholder-page glass">
                 <h1>{activePage}</h1>
@@ -100,7 +117,7 @@ function App() {
           </div>
         </div>
 
-        {showCustomizer && (
+        {!readingMode && showCustomizer && (
           <div className="customizer-panel">
             <BackgroundCustomizer />
           </div>

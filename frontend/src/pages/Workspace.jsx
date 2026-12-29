@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Play, Loader2, Bot, CheckCircle2, AlertCircle } from "lucide-react";
+import {
+  Play,
+  Loader2,
+  Bot,
+  CheckCircle2,
+  AlertCircle,
+  ArrowLeft,
+  FileText,
+} from "lucide-react";
 import api from "../services/api";
 import "./Workspace.css";
 
@@ -12,11 +20,11 @@ const agents = [
   { id: "tester", name: "Tester" },
 ];
 
-export default function Workspace() {
+export default function Workspace({ readingMode, onReadingModeChange }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [provider, setProvider] = useState("gemini");
-  const [model, setModel] = useState("gemini-3.5-flash-lite");
+  const [provider, setProvider] = useState("openrouter");
+  const [model, setModel] = useState("openai/gpt-4o-mini");
   const [selectedAgents, setSelectedAgents] = useState(
     agents.map((agent) => agent.id),
   );
@@ -57,6 +65,7 @@ export default function Workspace() {
       });
 
       setResult(response.data);
+      onReadingModeChange(true);
     } catch (err) {
       setError(
         err.response?.data?.detail || err.message || "Task execution failed.",
@@ -65,6 +74,68 @@ export default function Workspace() {
       setLoading(false);
     }
   };
+
+  const agentResults = result?.result?.results;
+  const finalOutput = result?.result?.final_output;
+
+  if (readingMode && result) {
+    return (
+      <main className="workspace-reading-mode">
+        <div className="reading-toolbar">
+          <button
+            className="reading-back-button"
+            onClick={() => onReadingModeChange(false)}
+          >
+            <ArrowLeft size={18} />
+            Back to Workspace
+          </button>
+
+          <div className="reading-document-label">
+            <FileText size={17} />
+            Collaboration Document
+          </div>
+        </div>
+
+        <article className="reading-document">
+          <header className="reading-document-header">
+            <span>AI COLLABORATION REPORT</span>
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </header>
+
+          <div className="reading-divider" />
+
+          <section className="reading-agent-results">
+            <h2>Agent Contributions</h2>
+
+            {agentResults &&
+              Object.entries(agentResults).map(([name, output]) => (
+                <section className="reading-agent-section" key={name}>
+                  <h3>
+                    <CheckCircle2 size={19} />
+                    {name}
+                  </h3>
+
+                  <pre className="reading-output">{String(output)}</pre>
+                </section>
+              ))}
+          </section>
+
+          {finalOutput && (
+            <>
+              <div className="reading-divider" />
+
+              <section className="reading-final-output">
+                <span>FINAL DELIVERABLE</span>
+                <h2>Final Output</h2>
+                <pre className="reading-output">{String(finalOutput)}</pre>
+              </section>
+            </>
+          )}
+        </article>
+      </main>
+    );
+  }
 
   return (
     <div className="workspace-page">
@@ -176,25 +247,6 @@ export default function Workspace() {
               <Loader2 className="workspace-spinner" size={38} />
               <h3>Agents are collaborating</h3>
               <p>This may take a little time.</p>
-            </div>
-          )}
-
-          {result?.result?.results && (
-            <div className="agent-results">
-              {Object.entries(result.result.results).map(([name, output]) => (
-                <article className="agent-result" key={name}>
-                  <h3>
-                    <CheckCircle2 size={18} />
-                    {name}
-                  </h3>
-                  <p>{output}</p>
-                </article>
-              ))}
-
-              <div className="final-output">
-                <h2>Final Output</h2>
-                <p>{result.result.final_output}</p>
-              </div>
             </div>
           )}
         </section>

@@ -168,3 +168,51 @@
     font-size: 13px;
   }
 }
+
+.workspace-grid {
+  display: grid !important;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(400px, 1.1fr) !important;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.workspace-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.workspace-panel > label {
+  display: block !important;
+  width: 100%;
+  margin: 18px 0 9px;
+}
+
+.workspace-panel > input,
+.workspace-panel > textarea,
+.workspace-panel > select {
+  display: block !important;
+  width: 100% !important;
+  min-height: 46px;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+.workspace-panel > textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.workspace-agent-list {
+  width: 100%;
+}
+
+.workspace-agent {
+  min-width: 0;
+}
+
+@media (max-width: 950px) {
+  .workspace-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

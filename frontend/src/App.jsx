@@ -3,6 +3,7 @@ import { useApp } from "./context/AppContext";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
 import Agents from "./pages/Agents";
+import Workspace from "./pages/Workspace";
 import BackgroundCustomizer from "./components/BackgroundCustomizer";
 import { Settings, Bell, Search, Menu, X } from "lucide-react";
 import "./App.css";
@@ -88,6 +89,8 @@ function App() {
               <Dashboard setActivePage={setActivePage} />
             ) : activePage === "AI Agents" ? (
               <Agents />
+            ) : activePage === "Workspace" ? (
+              <Workspace />
             ) : (
               <section className="placeholder-page glass">
                 <h1>{activePage}</h1>

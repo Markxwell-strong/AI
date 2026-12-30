@@ -1,6 +1,3 @@
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import {
   Play,
@@ -10,7 +7,11 @@ import {
   AlertCircle,
   ArrowLeft,
   FileText,
+  Copy,
+  Check,
 } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import api from "../services/api";
 import "./Workspace.css";
 
@@ -26,7 +27,7 @@ const agents = [
 function CodeBlock({ children, ...props }) {
   const [copied, setCopied] = useState(false);
 
-  const code = String(children.props?.children ?? "");
+  const code = String(children?.props?.children ?? "");
 
   const copyCode = async () => {
     try {
@@ -34,16 +35,22 @@ function CodeBlock({ children, ...props }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      console.error("Could not copy code");
+      console.error("Unable to copy code.");
     }
   };
 
   return (
     <div className="markdown-code-block">
-      <button onClick={copyCode} className="code-copy-button">
+      <button
+        type="button"
+        className="code-copy-button"
+        onClick={copyCode}
+        aria-label="Copy code"
+      >
         {copied ? <Check size={15} /> : <Copy size={15} />}
         {copied ? "Copied" : "Copy code"}
       </button>
+
       <pre {...props}>{children}</pre>
     </div>
   );
@@ -51,7 +58,12 @@ function CodeBlock({ children, ...props }) {
 
 function MarkdownOutput({ content }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ pre: CodeBlock }}>
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        pre: CodeBlock,
+      }}
+    >
       {String(content ?? "")}
     </ReactMarkdown>
   );
@@ -62,9 +74,11 @@ export default function Workspace({ readingMode, onReadingModeChange }) {
   const [description, setDescription] = useState("");
   const [provider, setProvider] = useState("openrouter");
   const [model, setModel] = useState("openai/gpt-4o-mini");
+
   const [selectedAgents, setSelectedAgents] = useState(
     agents.map((agent) => agent.id),
   );
+
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -153,7 +167,9 @@ export default function Workspace({ readingMode, onReadingModeChange }) {
                     {name}
                   </h3>
 
-                  <pre className="reading-output">{String(output)}</pre>
+                  <div className="reading-output">
+                    <MarkdownOutput content={output} />
+                  </div>
                 </section>
               ))}
           </section>
@@ -165,7 +181,10 @@ export default function Workspace({ readingMode, onReadingModeChange }) {
               <section className="reading-final-output">
                 <span>FINAL DELIVERABLE</span>
                 <h2>Final Output</h2>
-                <pre className="reading-output">{String(finalOutput)}</pre>
+
+                <div className="reading-output">
+                  <MarkdownOutput content={finalOutput} />
+                </div>
               </section>
             </>
           )}

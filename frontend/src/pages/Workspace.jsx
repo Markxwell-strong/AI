@@ -1,3 +1,6 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import {
   Play,
@@ -19,6 +22,40 @@ const agents = [
   { id: "reviewer", name: "Reviewer" },
   { id: "tester", name: "Tester" },
 ];
+
+function CodeBlock({ children, ...props }) {
+  const [copied, setCopied] = useState(false);
+
+  const code = String(children.props?.children ?? "");
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      console.error("Could not copy code");
+    }
+  };
+
+  return (
+    <div className="markdown-code-block">
+      <button onClick={copyCode} className="code-copy-button">
+        {copied ? <Check size={15} /> : <Copy size={15} />}
+        {copied ? "Copied" : "Copy code"}
+      </button>
+      <pre {...props}>{children}</pre>
+    </div>
+  );
+}
+
+function MarkdownOutput({ content }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ pre: CodeBlock }}>
+      {String(content ?? "")}
+    </ReactMarkdown>
+  );
+}
 
 export default function Workspace({ readingMode, onReadingModeChange }) {
   const [title, setTitle] = useState("");
